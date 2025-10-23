@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "EventEase API (SQLite Local)",
+    "_postman_id": "b58f0123-4c0f-4e2a-9b1f-111111111111",
+    "description": "Local API for EventEase project (SQLite, no Docker).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"user1@example.com\",\n    \"password\": \"test123\"\n}"
+        },
+        "url": { "raw": "http://127.0.0.1:8000/register", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["register"] }
+      }
+    },
+    {
+      "name": "Login (Get Token)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "username", "value": "admin@eventease.com" },
+            { "key": "password", "value": "admin123" }
+          ]
+        },
+        "url": { "raw": "http://127.0.0.1:8000/token", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["token"] }
+      }
+    },
+    {
+      "name": "List Events",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://127.0.0.1:8000/events", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["events"] }
+      }
+    },
+    {
+      "name": "Book Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "http://127.0.0.1:8000/events/1/book", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["events", "1", "book"] }
+      }
+    },
+    {
+      "name": "My Bookings",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://127.0.0.1:8000/my/bookings", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["my", "bookings"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "token", "value": "" }
+  ]
+}
